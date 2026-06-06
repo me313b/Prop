@@ -1,0 +1,43 @@
+[project]
+name = "atlas-proposal-os"
+version = "2.0.0"
+description = "ATLAS Proposal OS — a local, single-user AI co-pilot for writing EPSRC research proposals."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+# The real runtime dependencies, mirrored from requirements.txt so a clean
+# environment can install reproducibly with `pip install .`. Version floors match
+# requirements.txt; bump them in both places together.
+dependencies = [
+    "pydantic>=2",
+    "keyring>=24",
+    "openai>=1.0",
+    "anthropic>=0.39",
+    "streamlit>=1.30",
+    "pandas>=2.0",
+    "python-docx>=1.1",
+    "python-pptx>=0.6.23",
+    "openpyxl>=3.1",
+    "pypdf>=4.0",
+    "PyMuPDF>=1.24",
+    "streamlit-mic-recorder>=0.0.8",
+]
+
+[project.urls]
+Documentation = "https://github.com/"
+
+# Build backend so `pip install .` resolves the dependencies above. This is for
+# local installation only — there is no wheel/PyPI distribution intent.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# The codebase is a Streamlit app plus the `atlas` and `panels` packages; declare
+# them explicitly rather than auto-discovering (which would also sweep up tests,
+# caches and the workspace).
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["atlas*", "panels*"]

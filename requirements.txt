@@ -1,0 +1,21 @@
+# Core (required)
+pydantic>=2
+
+# Secret storage (recommended; falls back to env vars if absent)
+keyring>=24
+
+# LLM providers (install whichever you use)
+openai>=1.0          # optional
+anthropic>=0.39      # optional
+
+# Outputs / UI (optional)
+python-docx>=1.1     # optional, for DOCX export & .docx sources
+streamlit>=1.30      # optional, for the cockpit UI (app.py)
+
+# Source ingestion (optional, for the source library)
+pypdf>=4.0           # optional, read PDF papers
+openpyxl>=3.1        # optional, read XLSX data
+pandas>=2.0          # bundled with streamlit; reads CSV/XLSX
+python-pptx>=0.6.23   # optional, read PPTX slide text and images
+PyMuPDF>=1.24         # optional, extract embedded images from PDFs
+streamlit-mic-recorder>=0.0.8  # optional, voice-to-text in chat (browser Web Speech API or Whisper)
